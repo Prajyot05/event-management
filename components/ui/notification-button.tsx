@@ -31,10 +31,13 @@ export function NotificationButton() {
 
       {showNotifications && (
         <>
+          {/* Backdrop - closes notification when clicking outside */}
           <div 
             className="fixed inset-0 z-40"
             onClick={() => setShowNotifications(false)}
+            aria-hidden="true"
           />
+          {/* Notification dropdown */}
           <div className="absolute right-0 top-full mt-2 w-96 bg-slate-900 border border-slate-800 rounded-lg shadow-xl z-50 overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-200">Recent Events</h3>

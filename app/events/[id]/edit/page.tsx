@@ -5,6 +5,7 @@ import EventForm from '@/components/forms/event-form';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -26,15 +27,11 @@ export default function EditEventPage({ params }: PageProps) {
             >
               <ArrowLeft className="w-5 h-5 text-slate-400" />
             </Link>
-            <div>
-              <div className="text-sm text-slate-400 mb-1">
-                <Link href="/" className="hover:text-slate-300">Event Management</Link>
-                <span className="mx-2">/</span>
-                <Link href="/events" className="hover:text-slate-300">Events</Link>
-                <span className="mx-2">/</span>
-                <span className="text-slate-200">Edit Event</span>
-              </div>
-            </div>
+            <Breadcrumb items={[
+              { label: 'Home', href: '/' },
+              { label: 'Events', href: '/events' },
+              { label: 'Edit Event' }
+            ]} />
           </div>
         </div>
       </header>

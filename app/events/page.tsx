@@ -24,6 +24,7 @@ import type { EventStatus } from '@/lib/types';
 import { toast } from 'sonner';
 import { createSampleEvents } from '@/lib/utils/seed-events';
 import { NotificationButton } from '@/components/ui/notification-button';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 
 export default function EventsPage() {
   const [page, setPage] = useState(1);
@@ -80,13 +81,10 @@ export default function EventsPage() {
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-[1600px] mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div>
-              <div className="text-sm text-slate-400 mb-1">
-                <Link href="/" className="hover:text-slate-300">Home</Link>
-                <span className="mx-2">/</span>
-                <span className="text-slate-200">Events</span>
-              </div>
-            </div>
+            <Breadcrumb items={[
+              { label: 'Home', href: '/' },
+              { label: 'Events' }
+            ]} />
             
             <div className="flex items-center gap-4">
               <NotificationButton />

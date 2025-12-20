@@ -23,6 +23,7 @@ import { useRouter } from 'next/navigation';
 import { formatDate, formatTime, formatPrice, getStatusColor, tagsFromString } from '@/lib/utils/helpers';
 import { toast } from 'sonner';
 import { NotificationButton } from '@/components/ui/notification-button';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -95,15 +96,11 @@ export default function EventDetailPage({ params }: PageProps) {
               >
                 <ArrowLeft className="w-5 h-5 text-slate-400" />
               </Link>
-              <div>
-                <div className="text-sm text-slate-400 mb-1">
-                  <Link href="/" className="hover:text-slate-300">Home</Link>
-                  <span className="mx-2">/</span>
-                  <Link href="/events" className="hover:text-slate-300">Events</Link>
-                  <span className="mx-2">/</span>
-                  <span className="text-slate-200">Event Details</span>
-                </div>
-              </div>
+              <Breadcrumb items={[
+                { label: 'Home', href: '/' },
+                { label: 'Events', href: '/events' },
+                { label: 'Event Details' }
+              ]} />
             </div>
             
             <div className="flex items-center gap-4">
