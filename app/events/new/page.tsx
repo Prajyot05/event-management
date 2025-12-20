@@ -20,7 +20,7 @@ export default function CreateEventPage() {
             </Link>
             <div>
               <div className="text-sm text-slate-400 mb-1">
-                <Link href="/" className="hover:text-slate-300">Event Management</Link>
+                <Link href="/" className="hover:text-slate-300">Home</Link>
                 <span className="mx-2">/</span>
                 <Link href="/events" className="hover:text-slate-300">Events</Link>
                 <span className="mx-2">/</span>

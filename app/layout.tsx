@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Event Management System",
+  title: "Event Management Platform",
   description: "Professional event management platform with comprehensive CRUD operations",
 };
 

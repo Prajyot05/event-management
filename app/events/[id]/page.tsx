@@ -22,6 +22,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { formatDate, formatTime, formatPrice, getStatusColor, tagsFromString } from '@/lib/utils/helpers';
 import { toast } from 'sonner';
+import { NotificationButton } from '@/components/ui/notification-button';
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -96,7 +97,7 @@ export default function EventDetailPage({ params }: PageProps) {
               </Link>
               <div>
                 <div className="text-sm text-slate-400 mb-1">
-                  <Link href="/" className="hover:text-slate-300">Event Management</Link>
+                  <Link href="/" className="hover:text-slate-300">Home</Link>
                   <span className="mx-2">/</span>
                   <Link href="/events" className="hover:text-slate-300">Events</Link>
                   <span className="mx-2">/</span>
@@ -106,7 +107,7 @@ export default function EventDetailPage({ params }: PageProps) {
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="relative">
+              {/* <div className="relative">
                 <input
                   type="text"
                   placeholder="Search for anything"
@@ -117,18 +118,13 @@ export default function EventDetailPage({ params }: PageProps) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                 </div>
-              </div>
-              
-              <button className="p-2 hover:bg-slate-800 rounded-lg transition-colors relative">
-                <div className="absolute top-1 right-1 w-2 h-2 bg-blue-500 rounded-full" />
-                <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                </svg>
-              </button>
+              </div> */}
+
+              <NotificationButton />
               
               <div className="flex items-center gap-3 pl-4 border-l border-slate-800">
                 <div className="text-right">
-                  <div className="text-sm font-medium text-slate-200">Hailey Carter</div>
+                  <div className="text-sm font-medium text-slate-200">Admin</div>
                   <div className="text-xs text-slate-500">Master Admin</div>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">

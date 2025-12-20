@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+html, body {
+    overscroll-behavior-y: contain; /* Prevents scroll chaining to the parent, keeping the bounce effect within an element if applicable */
+    overscroll-behavior: none;      /* Disables the bounce effect and the pull-to-refresh action entirely */
+    scroll-behavior: smooth;       /* Enables smooth scrolling for anchor links and programmatic scrolling */
+}
+
+/* Custom Scrollbar Styles */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #0f172a;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 5px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #475569 0%, #334155 100%);
+    border-radius: 5px;
+    border: 2px solid #0f172a;
+    transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+}
+
+*::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Thin scrollbar for specific areas (like notification dropdown) */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+    border: 1px solid #1e293b;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}

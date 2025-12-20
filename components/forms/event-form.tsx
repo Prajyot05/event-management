@@ -142,9 +142,11 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       // Convert form data to API format
       const apiData = {
         ...formData,
-        startDate: formData.startDate,
-        endDate: formData.endDate,
-        registrationDeadline: formData.registrationDeadline || undefined,
+        startDate: new Date(formData.startDate).toISOString(),
+        endDate: new Date(formData.endDate).toISOString(),
+        registrationDeadline: formData.registrationDeadline 
+          ? new Date(formData.registrationDeadline).toISOString() 
+          : undefined,
       };
 
       if (mode === 'create') {
@@ -162,6 +164,16 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
   };
 
   const isLoading = createMutation.isPending || (updateMutation?.isPending ?? false);
+
+  const getCurrencyExample = () => {
+    const symbols: Record<string, string> = {
+      USD: '$20.00',
+      EUR: '€20.00',
+      GBP: '£20.00',
+      INR: '₹20.00'
+    };
+    return symbols[formData.currency] || '$20.00';
+  };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
@@ -529,7 +541,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                   className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
                   placeholder="2000 (for $20.00)"
                 />
-                <p className="mt-1 text-xs text-slate-500">Enter price in cents (e.g., 2000 = $20.00)</p>
+                <p className="mt-1 text-xs text-slate-500">Enter price in cents (e.g., 2000 = {getCurrencyExample()})</p>
               </div>
 
               <div>

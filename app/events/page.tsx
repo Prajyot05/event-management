@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useEvents } from '@/lib/hooks/use-events';
 import { StatsCard } from '@/components/ui/stats-card';
 import { TableSkeleton, StatsCardsSkeleton } from '@/components/ui/skeleton';
@@ -21,16 +21,31 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { formatDate, getStatusColor, truncate, formatTime } from '@/lib/utils/helpers';
 import type { EventStatus } from '@/lib/types';
+import { toast } from 'sonner';
+import { createSampleEvents } from '@/lib/utils/seed-events';
+import { NotificationButton } from '@/components/ui/notification-button';
 
 export default function EventsPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<EventStatus | ''>('');
+  // const [isCreatingBatch, setIsCreatingBatch] = useState(false);
 
-  const { data, isLoading, error } = useEvents({
+  // Debounce search input
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1); // Reset to first page on search
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const { data, isLoading, error, refetch } = useEvents({
     page,
-    limit: 10,
-    search: search || undefined,
+    limit: 5,
+    search: debouncedSearch || undefined,
     status: statusFilter || undefined,
   });
 
@@ -46,6 +61,19 @@ export default function EventsPage() {
     cancelled: cancelledData?.pagination.totalItems || 0,
   };
 
+  // const handleCreateBatch = async () => {
+  //   setIsCreatingBatch(true);
+  //   try {
+  //     const created = await createSampleEvents();
+  //     toast.success(`Successfully created ${created} sample events!`);
+  //     refetch();
+  //   } catch (error) {
+  //     toast.error('Failed to create sample events');
+  //   } finally {
+  //     setIsCreatingBatch(false);
+  //   }
+  // };
+
   return (
     <div className="min-h-screen bg-slate-950">
       {/* Header */}
@@ -54,34 +82,18 @@ export default function EventsPage() {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-sm text-slate-400 mb-1">
-                <Link href="/" className="hover:text-slate-300">Event Management</Link>
+                <Link href="/" className="hover:text-slate-300">Home</Link>
                 <span className="mx-2">/</span>
                 <span className="text-slate-200">Events</span>
               </div>
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder="Search for anything"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-64 pl-10 pr-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                />
-              </div>
-              
-              <button className="p-2 hover:bg-slate-800 rounded-lg transition-colors relative">
-                <div className="absolute top-1 right-1 w-2 h-2 bg-blue-500 rounded-full" />
-                <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                </svg>
-              </button>
+              <NotificationButton />
               
               <div className="flex items-center gap-3 pl-4 border-l border-slate-800">
                 <div className="text-right">
-                  <div className="text-sm font-medium text-slate-200">Hailey Carter</div>
+                  <div className="text-sm font-medium text-slate-200">Admin</div>
                   <div className="text-xs text-slate-500">Master Admin</div>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">
@@ -99,6 +111,7 @@ export default function EventsPage() {
         <section className="mb-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-semibold text-slate-100">Event Overview</h2>
+            {/* <button className='bg-white text-black px-2 py-1 rounded-xl hover:bg-white/70' onClick={handleCreateBatch}>Create Bulk Test Events</button> */}
             <div className="flex items-center gap-2">
               <button className="px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors">
                 1D
@@ -211,7 +224,7 @@ export default function EventsPage() {
             </div>
 
             {/* Table Content */}
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto overflow-y-hidden">
               {isLoading ? (
                 <div className="p-6">
                   <TableSkeleton />
@@ -316,7 +329,7 @@ export default function EventsPage() {
             {data && data.pagination.totalPages > 1 && (
               <div className="px-6 py-4 border-t border-slate-800 flex items-center justify-between">
                 <div className="text-sm text-slate-500">
-                  Showing {((page - 1) * 10) + 1} to {Math.min(page * 10, data.pagination.totalItems)} of {data.pagination.totalItems} results
+                  Showing {((page - 1) * 5) + 1} to {Math.min(page * 5, data.pagination.totalItems)} of {data.pagination.totalItems} results
                 </div>
                 <div className="flex items-center gap-2">
                   <button
