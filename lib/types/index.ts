@@ -1,11 +1,8 @@
-// Shared TypeScript Type Definitions
-// Centralized type definitions for consistent typing across the application
-// Using type aliases only (as per requirements)
+// Shared TypeScript Type Definitions for Centralization
 
 import type { Event } from '@/lib/db/schema';
 
-// API response wrapper types
-// Provides consistent response structure for all API endpoints
+// API response wrapper types with consistent response structure for all API endpoints
 export type ApiResponse<T> = {
   success: true;
   data: T;
@@ -33,9 +30,7 @@ export type PaginatedResponse<T> = ApiResponse<{
   pagination: PaginationMeta;
 }>;
 
-/**
- * Event-related types
- */
+// Event-related types
 export type EventListItem = Event;
 
 export type EventDetail = Event;

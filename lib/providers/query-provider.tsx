@@ -13,7 +13,7 @@ function makeQueryClient() {
       queries: {
         // Prevent unnecessary refetches
         staleTime: 60 * 1000, // 1 minute
-        gcTime: 5 * 60 * 1000, // 5 minutes (formerly cacheTime)
+        gcTime: 5 * 60 * 1000, // 5 minutes (basically cacheTime)
         retry: 1,
         refetchOnWindowFocus: false,
         refetchOnMount: true,

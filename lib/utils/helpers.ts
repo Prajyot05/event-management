@@ -1,5 +1,4 @@
 // Utility Functions
-// Collection of reusable utility functions used throughout the application
 
 // Generate a URL-friendly slug from a string
 export function generateSlug(text: string): string {

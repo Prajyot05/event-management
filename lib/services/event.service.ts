@@ -1,6 +1,5 @@
 // Event Service Layer
 // Business logic layer for event operations
-// Separates database operations from API routes for better maintainability
 
 import { db } from '@/lib/db';
 import { events, type Event, type NewEvent } from '@/lib/db/schema';
@@ -8,7 +7,6 @@ import { eq, and, like, or, desc, asc, sql } from 'drizzle-orm';
 import type { EventFilters, EventSortOptions } from '@/lib/types';
 
 // Service class for Event operations
-// Encapsulates all database operations with clean, reusable methods
 export class EventService {
   // Create a new event
   static async create(data: NewEvent): Promise<Event> {

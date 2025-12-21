@@ -18,7 +18,7 @@ export const SolanaProvider: FC<SolanaProviderProps> = ({ children }) => {
   // Use devnet for development
   const network = WalletAdapterNetwork.Devnet;
 
-  // Configure endpoint (you can switch to mainnet-beta for production)
+  // Configure endpoint (can switch to mainnet-beta for production)
   const endpoint = useMemo(() => clusterApiUrl(network), [network]);
 
   // Configure supported wallets

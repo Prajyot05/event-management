@@ -41,7 +41,7 @@ export const events = pgTable('events', {
   organizerEmail: varchar('organizer_email', { length: 255 }).notNull(),
   organizerPhone: varchar('organizer_phone', { length: 50 }),
   
-  // Pricing (optional - for future expansion)
+  // Pricing
   isPaid: boolean('is_paid').notNull().default(false),
   price: integer('price'), // In cents to avoid decimal issues
   currency: varchar('currency', { length: 3 }).default('USD'),
