@@ -178,12 +178,12 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Basic Information */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Basic Information</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Basic Information</h2>
         
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Event Title <span className="text-red-400">*</span>
             </label>
             <input
@@ -191,13 +191,13 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.title}
               onChange={(e) => handleChange('title', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="Enter event title"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               URL Slug <span className="text-red-400">*</span>
             </label>
             <input
@@ -205,14 +205,14 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.slug}
               onChange={(e) => handleChange('slug', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="event-url-slug"
             />
-            <p className="mt-1 text-xs text-slate-500">Auto-generated from title, or customize it</p>
+            <p className="mt-1 text-xs text-primary-500">Auto-generated from title, or customize it</p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Description <span className="text-red-400">*</span>
             </label>
             <textarea
@@ -220,21 +220,21 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               value={formData.description}
               onChange={(e) => handleChange('description', e.target.value)}
               rows={5}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
               placeholder="Describe your event in detail..."
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-primary-300 mb-2">
                 Category <span className="text-red-400">*</span>
               </label>
               <select
                 required
                 value={formData.category}
                 onChange={(e) => handleChange('category', e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
               >
                 <option value="">Select category</option>
                 <option value="conference">Conference</option>
@@ -251,28 +251,28 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-primary-300 mb-2">
                 Event Image URL
               </label>
               <input
                 type="url"
                 value={formData.imageUrl}
                 onChange={(e) => handleChange('imageUrl', e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
                 placeholder="https://example.com/image.jpg"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">Tags</label>
+            <label className="block text-sm font-medium text-primary-300 mb-2">Tags</label>
             <div className="flex gap-2 mb-2">
               <input
                 type="text"
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
-                className="flex-1 px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="flex-1 px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
                 placeholder="Add tag and press Enter"
               />
               <button
@@ -288,7 +288,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                 {formData.tags.map((tag, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center gap-2 px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm"
+                    className="inline-flex items-center gap-2 px-3 py-1 bg-primary-800 text-primary-300 rounded-lg text-sm"
                   >
                     {tag}
                     <button
@@ -307,12 +307,12 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       </section>
 
       {/* Date & Time */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Date & Time</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Date & Time</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Start Date & Time <span className="text-red-400">*</span>
             </label>
             <input
@@ -320,12 +320,12 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.startDate as string}
               onChange={(e) => handleChange('startDate', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               End Date & Time <span className="text-red-400">*</span>
             </label>
             <input
@@ -333,31 +333,31 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.endDate as string}
               onChange={(e) => handleChange('endDate', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Registration Deadline
             </label>
             <input
               type="datetime-local"
               value={formData.registrationDeadline as string}
               onChange={(e) => handleChange('registrationDeadline', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
         </div>
       </section>
 
       {/* Location */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Location</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Location</h2>
         
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Location Type <span className="text-red-400">*</span>
             </label>
             <div className="flex gap-4">
@@ -371,7 +371,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                     onChange={(e) => handleChange('locationType', e.target.value)}
                     className="w-4 h-4 text-blue-600"
                   />
-                  <span className="text-sm text-slate-300 capitalize">{type}</span>
+                  <span className="text-sm text-primary-300 capitalize">{type}</span>
                 </label>
               ))}
             </div>
@@ -380,7 +380,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
           {(formData.locationType === 'physical' || formData.locationType === 'hybrid') && (
             <>
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-primary-300 mb-2">
                   Venue Name <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -388,20 +388,20 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                   required
                   value={formData.locationName}
                   onChange={(e) => handleChange('locationName', e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
                   placeholder="Enter venue name"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-primary-300 mb-2">
                   Full Address
                 </label>
                 <textarea
                   value={formData.locationAddress}
                   onChange={(e) => handleChange('locationAddress', e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                  className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
                   placeholder="Enter full address"
                 />
               </div>
@@ -410,7 +410,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
 
           {(formData.locationType === 'virtual' || formData.locationType === 'hybrid') && (
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+              <label className="block text-sm font-medium text-primary-300 mb-2">
                 Virtual Link <span className="text-red-400">*</span>
               </label>
               <input
@@ -418,7 +418,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                 required
                 value={formData.virtualLink}
                 onChange={(e) => handleChange('virtualLink', e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
                 placeholder="https://zoom.us/j/..."
               />
             </div>
@@ -427,12 +427,12 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       </section>
 
       {/* Capacity & Registration */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Capacity & Registration</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Capacity & Registration</h2>
         
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Maximum Capacity
             </label>
             <input
@@ -440,7 +440,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               min="1"
               value={formData.maxCapacity || ''}
               onChange={(e) => handleChange('maxCapacity', e.target.value ? parseInt(e.target.value) : undefined)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="Leave empty for unlimited"
             />
           </div>
@@ -453,7 +453,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               onChange={(e) => handleChange('registrationEnabled', e.target.checked)}
               className="w-4 h-4 text-blue-600"
             />
-            <label htmlFor="registrationEnabled" className="text-sm text-slate-300 cursor-pointer">
+            <label htmlFor="registrationEnabled" className="text-sm text-primary-300 cursor-pointer">
               Enable registration for this event
             </label>
           </div>
@@ -461,12 +461,12 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       </section>
 
       {/* Organizer Information */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Organizer Information</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Organizer Information</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Organizer Name <span className="text-red-400">*</span>
             </label>
             <input
@@ -474,13 +474,13 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.organizerName}
               onChange={(e) => handleChange('organizerName', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="John Doe"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Organizer Email <span className="text-red-400">*</span>
             </label>
             <input
@@ -488,20 +488,20 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               required
               value={formData.organizerEmail}
               onChange={(e) => handleChange('organizerEmail', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="john@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Organizer Phone
             </label>
             <input
               type="tel"
               value={formData.organizerPhone}
               onChange={(e) => handleChange('organizerPhone', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="+1 (555) 123-4567"
             />
           </div>
@@ -509,8 +509,8 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       </section>
 
       {/* Pricing */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Pricing</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Pricing</h2>
         
         <div className="space-y-5">
           <div className="flex items-center gap-3">
@@ -521,7 +521,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               onChange={(e) => handleChange('isPaid', e.target.checked)}
               className="w-4 h-4 text-blue-600"
             />
-            <label htmlFor="isPaid" className="text-sm text-slate-300 cursor-pointer">
+            <label htmlFor="isPaid" className="text-sm text-primary-300 cursor-pointer">
               This is a paid event
             </label>
           </div>
@@ -529,7 +529,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
           {formData.isPaid && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-primary-300 mb-2">
                   Price (in cents) <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -538,20 +538,20 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
                   min="1"
                   value={formData.price || ''}
                   onChange={(e) => handleChange('price', e.target.value ? parseInt(e.target.value) : undefined)}
-                  className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 placeholder:text-primary-500 focus:outline-none focus:border-blue-500 transition-colors"
                   placeholder="2000 (for $20.00)"
                 />
-                <p className="mt-1 text-xs text-slate-500">Enter price in cents (e.g., 2000 = {getCurrencyExample()})</p>
+                <p className="mt-1 text-xs text-primary-500">Enter price in cents (e.g., 2000 = {getCurrencyExample()})</p>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-sm font-medium text-primary-300 mb-2">
                   Currency
                 </label>
                 <select
                   value={formData.currency}
                   onChange={(e) => handleChange('currency', e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
                 >
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>
@@ -565,18 +565,18 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
       </section>
 
       {/* Status & Visibility */}
-      <section className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-slate-100 mb-6">Status & Visibility</h2>
+      <section className="bg-primary-900 border border-primary-800 rounded-lg p-6">
+        <h2 className="text-xl font-semibold text-primary-100 mb-6">Status & Visibility</h2>
         
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
+            <label className="block text-sm font-medium text-primary-300 mb-2">
               Event Status
             </label>
             <select
               value={formData.status}
               onChange={(e) => handleChange('status', e.target.value)}
-              className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-2.5 bg-primary-800 border border-primary-700 rounded-lg text-primary-200 focus:outline-none focus:border-blue-500 transition-colors"
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -593,7 +593,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               onChange={(e) => handleChange('isPublic', e.target.checked)}
               className="w-4 h-4 text-blue-600"
             />
-            <label htmlFor="isPublic" className="text-sm text-slate-300 cursor-pointer">
+            <label htmlFor="isPublic" className="text-sm text-primary-300 cursor-pointer">
               Make this event public
             </label>
           </div>
@@ -606,7 +606,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
               onChange={(e) => handleChange('isFeatured', e.target.checked)}
               className="w-4 h-4 text-blue-600"
             />
-            <label htmlFor="isFeatured" className="text-sm text-slate-300 cursor-pointer">
+            <label htmlFor="isFeatured" className="text-sm text-primary-300 cursor-pointer">
               Feature this event
             </label>
           </div>
@@ -618,7 +618,7 @@ export default function EventForm({ mode, eventId }: EventFormProps) {
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 rounded-lg transition-colors"
+          className="px-6 py-2.5 bg-primary-800 hover:bg-primary-700 border border-primary-700 text-primary-300 rounded-lg transition-colors"
         >
           Cancel
         </button>

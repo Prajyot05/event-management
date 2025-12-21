@@ -16,16 +16,16 @@ export default function EditEventPage({ params }: PageProps) {
   const eventId = parseInt(id, 10);
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-primary-950">
       {/* Header */}
-      <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-primary-800 bg-primary-900/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-[1200px] mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
             <Link
               href={`/events/${id}`}
-              className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
+              className="p-2 hover:bg-primary-800 rounded-lg transition-colors"
             >
-              <ArrowLeft className="w-5 h-5 text-slate-400" />
+              <ArrowLeft className="w-5 h-5 text-primary-400" />
             </Link>
             <Breadcrumb items={[
               { label: 'Home', href: '/' },
@@ -42,8 +42,8 @@ export default function EditEventPage({ params }: PageProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-3xl font-bold text-slate-100 mb-2">Edit Event</h1>
-          <p className="text-slate-400 mb-8">Update the event details below</p>
+          <h1 className="text-3xl font-bold text-primary-100 mb-2">Edit Event</h1>
+          <p className="text-primary-400 mb-8">Update the event details below</p>
           
           <EventForm mode="edit" eventId={eventId} />
         </motion.div>

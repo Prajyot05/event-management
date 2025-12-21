@@ -6,7 +6,7 @@ import { ArrowRight, Calendar, Github } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
+    <div className="min-h-screen bg-primary-950 text-primary-200">
       {/* Subtle grid background */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.02]">
         <div className="absolute inset-0" style={{
@@ -17,9 +17,9 @@ export default function Home() {
       </div>
 
       {/* Navbar */}
-      <nav className="relative z-10 border-b border-slate-800/50">
+      <nav className="relative z-10 border-b border-primary-800/50">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-semibold text-slate-100">
+          <div className="flex items-center gap-2 font-semibold text-primary-100">
             <div className="w-7 h-7 rounded bg-blue-600 flex items-center justify-center">
               <Calendar className="w-4 h-4 text-white" />
             </div>
@@ -27,7 +27,7 @@ export default function Home() {
           </div>
           <Link 
             href="/events" 
-            className="flex items-center gap-2 px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md text-sm font-medium transition-colors border border-slate-700"
+            className="flex items-center gap-2 px-4 py-1.5 bg-primary-800 hover:bg-primary-700 text-primary-200 rounded-md text-sm font-medium transition-colors border border-primary-700"
           >
             View Events
             <ArrowRight className="w-3.5 h-3.5" />
@@ -48,7 +48,7 @@ export default function Home() {
             <h1 className="text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
               Full-Stack Event<br/>Management System
             </h1>
-            <p className="text-lg text-slate-400 mb-8 leading-relaxed">
+            <p className="text-lg text-primary-400 mb-8 leading-relaxed">
               A complete CRUD application built with Next.js, TypeScript, and PostgreSQL. 
               Features include real-time search, pagination, form validation, and a modern dashboard interface.
             </p>
@@ -64,7 +64,7 @@ export default function Home() {
                 href="https://github.com/Prajyot05/event-management" 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-medium transition-colors inline-flex items-center gap-2 border border-slate-700"
+                className="px-6 py-3 bg-primary-800 hover:bg-primary-700 text-primary-200 rounded-lg font-medium transition-colors inline-flex items-center gap-2 border border-primary-700"
               >
                 <Github className="w-4 h-4" />
                 Source Code
@@ -78,53 +78,53 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="py-16 border-t border-slate-800/50"
+          className="py-16 border-t border-primary-800/50"
         >
           <div className="grid md:grid-cols-2 gap-16">
             {/* Tech Stack */}
             <div>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">Technology Stack</h2>
+              <h2 className="text-sm font-semibold text-primary-500 uppercase tracking-wider mb-6">Technology Stack</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Next.js 14 & React 18</div>
-                    <div className="text-sm text-slate-500">App Router with Server Components</div>
+                    <div className="font-medium text-primary-200">Next.js 14 & React 18</div>
+                    <div className="text-sm text-primary-500">App Router with Server Components</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">TypeScript</div>
-                    <div className="text-sm text-slate-500">Strict type safety throughout</div>
+                    <div className="font-medium text-primary-200">TypeScript</div>
+                    <div className="text-sm text-primary-500">Strict type safety throughout</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">PostgreSQL & Drizzle ORM</div>
-                    <div className="text-sm text-slate-500">Hosted on Neon serverless database</div>
+                    <div className="font-medium text-primary-200">PostgreSQL & Drizzle ORM</div>
+                    <div className="text-sm text-primary-500">Hosted on Neon serverless database</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">TanStack Query & Zod</div>
-                    <div className="text-sm text-slate-500">Data fetching and schema validation</div>
+                    <div className="font-medium text-primary-200">TanStack Query & Zod</div>
+                    <div className="text-sm text-primary-500">Data fetching and schema validation</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Tailwind CSS & Framer Motion</div>
-                    <div className="text-sm text-slate-500">Styling and animations</div>
+                    <div className="font-medium text-primary-200">Tailwind CSS & Framer Motion</div>
+                    <div className="text-sm text-primary-500">Styling and animations</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Solana & Metaplex</div>
-                    <div className="text-sm text-slate-500">Web3 wallet integration and NFT fetching</div>
+                    <div className="font-medium text-primary-200">Solana & Metaplex</div>
+                    <div className="text-sm text-primary-500">Web3 wallet integration and NFT fetching</div>
                   </div>
                 </div>
               </div>
@@ -132,48 +132,48 @@ export default function Home() {
 
             {/* Features */}
             <div>
-              <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">Key Features</h2>
+              <h2 className="text-sm font-semibold text-primary-500 uppercase tracking-wider mb-6">Key Features</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Complete CRUD Operations</div>
-                    <div className="text-sm text-slate-500">Create, read, update, and delete events</div>
+                    <div className="font-medium text-primary-200">Complete CRUD Operations</div>
+                    <div className="text-sm text-primary-500">Create, read, update, and delete events</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Debounced Search</div>
-                    <div className="text-sm text-slate-500">Real-time filtering with 500ms debounce</div>
+                    <div className="font-medium text-primary-200">Debounced Search</div>
+                    <div className="text-sm text-primary-500">Real-time filtering with 500ms debounce</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Dynamic Forms</div>
-                    <div className="text-sm text-slate-500">Multi-step validation with conditional fields</div>
+                    <div className="font-medium text-primary-200">Dynamic Forms</div>
+                    <div className="text-sm text-primary-500">Multi-step validation with conditional fields</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Notification System</div>
-                    <div className="text-sm text-slate-500">Recent events with relative timestamps</div>
+                    <div className="font-medium text-primary-200">Notification System</div>
+                    <div className="text-sm text-primary-500">Recent events with relative timestamps</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Responsive Design</div>
-                    <div className="text-sm text-slate-500">Custom scrollbars and dark theme</div>
+                    <div className="font-medium text-primary-200">Responsive Design</div>
+                    <div className="text-sm text-primary-500">Custom scrollbars and dark theme</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
                   <div>
-                    <div className="font-medium text-slate-200">Solana NFT Gallery</div>
-                    <div className="text-sm text-slate-500">Connect wallet and view NFTs on devnet</div>
+                    <div className="font-medium text-primary-200">Solana NFT Gallery</div>
+                    <div className="text-sm text-primary-500">Connect wallet and view NFTs on devnet</div>
                   </div>
                 </div>
               </div>
@@ -186,32 +186,32 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="py-16 border-t border-slate-800/50"
+          className="py-16 border-t border-primary-800/50"
         >
           <div className="grid grid-cols-3 gap-8">
             <div>
               <div className="text-3xl font-bold text-white mb-1">5</div>
-              <div className="text-sm text-slate-500">API Endpoints</div>
+              <div className="text-sm text-primary-500">API Endpoints</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-white mb-1">12+</div>
-              <div className="text-sm text-slate-500">Reusable Components</div>
+              <div className="text-sm text-primary-500">Reusable Components</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-white mb-1">100%</div>
-              <div className="text-sm text-slate-500">TypeScript Coverage</div>
+              <div className="text-sm text-primary-500">TypeScript Coverage</div>
             </div>
           </div>
         </motion.div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/50 mt-24 relative z-10">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between text-sm text-slate-500">
+      <footer className="border-t border-primary-800/50 mt-24 relative z-10">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between text-sm text-primary-500">
           <div>Built with Next.js 14</div>
           <div className="flex items-center gap-1.5">
             <span>Designed & developed by</span>
-            <Link href="https://projo.dev/" target='_blank' className="text-slate-300 font-medium">Prajyot Tayde</Link>
+            <Link href="https://projo.dev/" target='_blank' className="text-primary-300 font-medium">Prajyot Tayde</Link>
           </div>
         </div>
       </footer>

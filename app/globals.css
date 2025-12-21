@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+@theme {
+  /* Custom Design System Colors - Semantic Naming */
+  --color-primary-50: #f8fafc;
+  --color-primary-100: #f1f5f9;
+  --color-primary-200: #e2e8f0;
+  --color-primary-300: #cbd5e1;
+  --color-primary-400: #94a3b8;
+  --color-primary-500: #64748b;
+  --color-primary-600: #475569;
+  --color-primary-700: #334155;
+  --color-primary-800: #161B26;
+  --color-primary-900: #101723;
+  --color-primary-950: #070912;
+  
+  /* Semantic aliases for common use cases */
+  --color-bg-primary: #070912;
+  --color-bg-secondary: #101723;
+  --color-bg-tertiary: #161B26;
+  --color-accent: #0F3B69;
+  --color-border-primary: #1E2936;
+}
+
 html, body {
     overscroll-behavior-y: contain; /* Prevents scroll chaining to the parent, keeping the bounce effect within an element if applicable */
     overscroll-behavior: none;      /* Disables the bounce effect and the pull-to-refresh action entirely */
@@ -9,7 +31,7 @@ html, body {
 /* Custom Scrollbar Styles */
 * {
     scrollbar-width: thin;
-    scrollbar-color: #475569 #0f172a;
+    scrollbar-color: #475569 #101723;
 }
 
 /* Webkit browsers (Chrome, Safari, Edge) */
@@ -19,14 +41,14 @@ html, body {
 }
 
 *::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: #101723;
     border-radius: 5px;
 }
 
 *::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg, #475569 0%, #334155 100%);
     border-radius: 5px;
-    border: 2px solid #0f172a;
+    border: 2px solid #101723;
     transition: background 0.2s ease;
 }
 
@@ -47,7 +69,7 @@ html, body {
 .scrollbar-thin::-webkit-scrollbar-thumb {
     background: #334155;
     border-radius: 3px;
-    border: 1px solid #1e293b;
+    border: 1px solid #161B26;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
@@ -56,30 +78,30 @@ html, body {
 
 /* Solana Wallet Adapter Modal Styling */
 .wallet-adapter-modal-wrapper {
-    background: rgba(15, 23, 42, 0.8) !important;
+    background: rgba(16, 23, 35, 0.8) !important;
     backdrop-filter: blur(8px) !important;
 }
 
 .wallet-adapter-modal {
-    background: rgb(15, 23, 42) !important;
-    border: 1px solid rgb(51, 65, 85) !important;
+    background: #101723 !important;
+    border: 1px solid #1E2936 !important;
     border-radius: 12px !important;
 }
 
 .wallet-adapter-modal-title {
-    color: rgb(226, 232, 240) !important;
+    color: #e2e8f0 !important;
 }
 
 .wallet-adapter-button {
-    background: rgb(30, 41, 59) !important;
-    border: 1px solid rgb(51, 65, 85) !important;
+    background: #161B26 !important;
+    border: 1px solid #1E2936 !important;
     border-radius: 8px !important;
-    color: rgb(226, 232, 240) !important;
+    color: #e2e8f0 !important;
 }
 
 .wallet-adapter-button:hover {
-    background: rgb(51, 65, 85) !important;
-    border-color: rgb(71, 85, 105) !important;
+    background: #1E2936 !important;
+    border-color: #334155 !important;
 }
 
 .wallet-adapter-button-trigger {
