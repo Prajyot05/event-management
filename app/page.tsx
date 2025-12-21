@@ -120,6 +120,13 @@ export default function Home() {
                     <div className="text-sm text-slate-500">Styling and animations</div>
                   </div>
                 </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2" />
+                  <div>
+                    <div className="font-medium text-slate-200">Solana & Metaplex</div>
+                    <div className="text-sm text-slate-500">Web3 wallet integration and NFT fetching</div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -160,6 +167,13 @@ export default function Home() {
                   <div>
                     <div className="font-medium text-slate-200">Responsive Design</div>
                     <div className="text-sm text-slate-500">Custom scrollbars and dark theme</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
+                  <div>
+                    <div className="font-medium text-slate-200">Solana NFT Gallery</div>
+                    <div className="text-sm text-slate-500">Connect wallet and view NFTs on devnet</div>
                   </div>
                 </div>
               </div>
