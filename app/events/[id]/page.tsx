@@ -24,6 +24,8 @@ import { formatDate, formatTime, formatPrice, getStatusColor, tagsFromString } f
 import { toast } from 'sonner';
 import { NotificationButton } from '@/components/ui/notification-button';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
+import { WalletConnectButton } from '@/components/solana/wallet-connect-button';
+import { NFTGallery } from '@/components/solana/nft-gallery';
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -125,7 +127,7 @@ export default function EventDetailPage({ params }: PageProps) {
                   <div className="text-xs text-slate-500">Master Admin</div>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">
-                  HC
+                  AD
                 </div>
               </div>
             </div>
@@ -183,12 +185,12 @@ export default function EventDetailPage({ params }: PageProps) {
                       <Edit2 className="w-4 h-4 text-slate-400" />
                     </Link>
                     
-                    <button
+                    {/* <button
                       className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
                       title="Archive event"
                     >
                       <Archive className="w-4 h-4 text-slate-400" />
-                    </button>
+                    </button> */}
                     
                     <button
                       onClick={handleDelete}
@@ -392,6 +394,30 @@ export default function EventDetailPage({ params }: PageProps) {
               </div>
             </motion.div>
           </div>
+
+          {/* NFT Gallery Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="mt-8"
+          >
+            <div className="bg-slate-900 border border-slate-800 rounded-lg p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-100 mb-1">
+                    Your NFT Collection
+                  </h2>
+                  <p className="text-sm text-slate-400">
+                    View NFTs from your connected Solana wallet
+                  </p>
+                </div>
+                <WalletConnectButton />
+              </div>
+              
+              <NFTGallery />
+            </div>
+          </motion.div>
         </div>
       </main>
     </div>

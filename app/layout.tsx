@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/lib/providers/query-provider";
+import { SolanaProvider } from "@/lib/providers/solana-provider";
 import { Toaster } from "sonner";
 
 const inter = Inter({
@@ -23,8 +24,10 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`${inter.variable} font-sans antialiased bg-slate-950 text-slate-100`}>
         <QueryProvider>
-          {children}
-          <Toaster position="top-right" theme="dark" richColors />
+          <SolanaProvider>
+            {children}
+            <Toaster position="top-right" theme="dark" richColors />
+          </SolanaProvider>
         </QueryProvider>
       </body>
     </html>

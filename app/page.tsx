@@ -193,7 +193,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-slate-800/50 mt-24 relative z-10">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between text-sm text-slate-500">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between text-sm text-slate-500">
           <div>Built with Next.js 14</div>
           <div className="flex items-center gap-1.5">
             <span>Designed & developed by</span>

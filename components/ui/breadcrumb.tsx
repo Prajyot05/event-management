@@ -11,7 +11,7 @@ type BreadcrumbProps = {
 
 export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
-    <div className="text-sm text-slate-400 mb-1">
+    <div className="hidden sm:block text-sm text-slate-400 mb-1">
       {items.map((item, index) => (
         <span key={index}>
           {item.href ? (
